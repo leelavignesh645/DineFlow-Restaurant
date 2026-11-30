@@ -1,0 +1,19 @@
+# Optional helpers for development:  docker compose up -d
+# mysql -> the database (required)   redis -> only needed if you set CACHE_TYPE=redis
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      # Reads DB_PASSWORD from the ".env" file in this folder (never hard-code it)
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?Create a .env file with DB_PASSWORD (see .env.example)}
+      MYSQL_DATABASE: dineflow
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+volumes:
+  mysql_data:
